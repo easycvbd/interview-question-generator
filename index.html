@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Question Generator - Bangladesh</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    padding: 14px;
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(11, 61, 145, 0.08);
+    border: 1px solid #e2e8f0;
+  }
+  h1 {
+    color: #0b3d91;
+    font-size: 1.45rem;
+    text-align: center;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #475569;
+    margin-bottom: 18px;
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  label {
+    display: block;
+    font-weight: 700;
+    color: #0b3d91;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  select {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-weight: 600;
+    appearance: auto;
+    min-height: 48px;
+  }
+  select:focus {
+    outline: none;
+    border-color: #0b3d91;
+  }
+  .exp-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .exp-btn {
+    padding: 13px 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    min-height: 48px;
+    transition: all 0.15s ease;
+  }
+  .exp-btn.active {
+    background: #0b3d91;
+    color: #ffffff;
+    border-color: #0b3d91;
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    background-color: #0b3d91;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 52px;
+    margin-top: 4px;
+    transition: background-color 0.15s ease;
+  }
+  .btn-primary:active {
+    background-color: #082d6b;
+  }
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+  .btn-secondary {
+    padding: 13px 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 2px solid #0b3d91;
+    background: #ffffff;
+    color: #0b3d91;
+    cursor: pointer;
+    min-height: 48px;
+  }
+  .btn-secondary:active {
+    background: #eef4ff;
+  }
+  .btn-copy {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+  }
+  .btn-copy:active {
+    background: #115e59;
+  }
+  .results-header {
+    border-top: 2px solid #e2e8f0;
+    padding-top: 16px;
+    margin-top: 16px;
+  }
+  .results-title {
+    color: #0b3d91;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .badge-info {
+    font-size: 0.85rem;
+    color: #475569;
+  }
+  .question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .q-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0b3d91;
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .q-num {
+    display: inline-block;
+    background: #0b3d91;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+  .q-tip {
+    background: #eff6ff;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 0.9rem;
+    color: #1e3a8a;
+  }
+  .q-tip strong {
+    color: #0b3d91;
+  }
+  .hidden {
+    display: none;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .toast.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Interview Question Generator</h1>
+  <p class="subtitle">Bangladesh Job Seekers-দের জন্য সেরা ভাইভা প্রস্তুতি টুল</p>
+
+  <div class="form-group">
+    <label for="categorySelect">১. চাকরির ক্যাটাগরি / পদ নির্বাচন করুন (Job Post)</label>
+    <select id="categorySelect">
+      <option value="Bank">Bank (ব্যাংক জব - MTO / Officer / Cash)</option>
+      <option value="Govt">Govt / BCS (সরকারি চাকরি ও ভাইভা)</option>
+      <option value="NGO">NGO / Development (এনজিও ও উন্নয়ন সংস্থা)</option>
+      <option value="Teacher">Teacher / Lecturer (শিক্ষক ও প্রভাষক)</option>
+      <option value="Garments">Garments / RMG (গার্মেন্টস ও মার্চেন্ডাইজিং)</option>
+      <option value="Sales">Sales & Marketing (সেলস ও মার্কেটিং)</option>
+      <option value="IT">IT / Software (আইটি ও সফটওয়্যার)</option>
+      <option value="Fresher">Fresher / Any General Job (যেকোনো সাধারণ চাকরি)</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>২. আপনার অভিজ্ঞতার স্তর (Experience Level)</label>
+    <div class="exp-toggle">
+      <button type="button" class="exp-btn active" data-exp="Fresher" onclick="setExp('Fresher', this)">Fresher (নতুন)</button>
+      <button type="button" class="exp-btn" data-exp="Experienced" onclick="setExp('Experienced', this)">Experienced (অভিজ্ঞ)</button>
+    </div>
+  </div>
+
+  <button type="button" class="btn-primary" onclick="generateQuestions()">Generate 10 Questions (প্রশ্ন তৈরি করুন)</button>
+
+  <div id="resultsSection" class="results-header hidden">
+    <div class="results-title" id="resultsTitle"></div>
+    <div class="badge-info" id="resultsSubtitle"></div>
+
+    <div class="action-row">
+      <button type="button" class="btn-secondary" onclick="generateQuestions()">🔄 New Set (নতুন প্রশ্ন)</button>
+      <button type="button" class="btn-secondary btn-copy" onclick="copyAllQuestions()">📋 Copy All (সব কপি করুন)</button>
+    </div>
+
+    <div id="questionList" class="question-list"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast">সব প্রশ্ন কপি করা হয়েছে!</div>
+
+<script>
+  let selectedExp = 'Fresher';
+  let currentQuestions = [];
+
+  const questionBank = {
+    Bank: {
+      Fresher: [
+        { q: "Tell us about yourself and why you chose banking as your career.", tip: "সংক্ষেপে নিজের পড়াশোনা, পরিবার ও ব্যাংকিং সেক্টরে স্থায়ী ক্যারিয়ার গড়ার আগ্রহের কথা বলুন।" },
+        { q: "What is the difference between a Central Bank and a Commercial Bank?", tip: "বাংলাদেশ ব্যাংক মুদ্রানীতি নিয়ন্ত্রণ করে, আর বাণিজ্যিক ব্যাংক সাধারণ মানুষকে জমা ও ঋণ সেবা দেয়।" },
+        { q: "What do you know about Non-Performing Loan (NPL)?", tip: "যে ঋণের কিস্তি নির্দিষ্ট সময় পেরিয়ে গেলেও আদায় হয় না বা খেলাপি হয়ে যায়, তাকে NPL বলে।" },
+        { q: "What is Repo Rate and Reverse Repo Rate?", tip: "বাংলাদেশ ব্যাংক যে সুদে বাণিজ্যিক ব্যাংককে ধার দেয় তা Repo, আর বাণিজ্যিক ব্যাংকের কাছ থেকে টাকা নিলে Reverse Repo." },
+        { q: "Why should we hire you instead of other candidates?", tip: "নিজের সততা, চাপ সামলানোর ক্ষমতা, দ্রুত শেখার মানসিকতা ও কাস্টমার হ্যান্ডলিং দক্ষতা তুলে ধরুন।" },
+        { q: "What is KYC and why is it mandatory in banks?", tip: "Know Your Customer—মানি লন্ডারিং ও অবৈধ লেনদেন প্রতিরোধে গ্রাহকের সঠিক পরিচয় যাচাই করাই KYC." },
+        { q: "Explain the difference between Cheque, Pay Order, and Demand Draft (DD).", tip: "চেক বাউন্স হতে পারে, কিন্তু পে-অর্ডার (একই শহরে) ও ডিডি (অন্য শহরে) ব্যাংক গ্যারান্টিযুক্ত পেমেন্ট।" },
+        { q: "How do mobile financial services (bKash, Nagad) impact traditional banking?", tip: "এগুলো ফিন্যান্সিয়াল ইনক্লুশন বাড়িয়েছে এবং ব্যাংকগুলোকেও ডিজিটাল অ্যাপ ও এজেন্ট ব্যাংকিংয়ে উৎসাহিত করেছে।" },
+        { q: "What are the current challenges of the banking sector in Bangladesh?", tip: "খেলাপি ঋণ (NPL), তারল্য সংকট, ডলার রেট ও সাইবার নিরাপত্তা—এই পয়েন্টগুলো ভারসাম্য রেখে বলুন।" },
+        { q: "Are you willing to work in any remote branch of Bangladesh?", tip: "অবশ্যই 'হ্যাঁ' বলুন। দেশের যেকোনো প্রান্তে কাজ করার মানসিক প্রস্তুতি আছে তা স্পষ্ট করুন।" },
+        { q: "What is Green Banking?", tip: "পরিবেশবান্ধব প্রকল্পে অর্থায়ন এবং কাগজবিহীন ডিজিটাল ব্যাংকিং কার্যক্রমকে গ্রিন ব্যাংকিং বলে।" },
+        { q: "What is CRR and SLR?", tip: "CRR হলো বাংলাদেশ ব্যাংকে নগদ জমার হার, আর SLR হলো নগদ, স্বর্ণ বা সরকারি বন্ড আকারে সংরক্ষণের হার।" },
+        { q: "What is Letter of Credit (LC)?", tip: "আমদানি-রপ্তানি বাণিজ্যে ক্রেতার হয়ে বিক্রেতাকে টাকা পরিশোধের যে নিশ্চয়তা ব্যাংক দেয়, তাই LC." }
+      ],
+      Experienced: [
+        { q: "How do you manage deposit mobilization targets under tight market liquidity?", tip: "করপোরেট ও রিটেইল রিলেশনশিপ বিল্ডিং, সার্ভিস কোয়ালিটি এবং রেফারেল নেটওয়ার্ক ব্যবহারের অভিজ্ঞতা বলুন।" },
+        { q: "What steps do you take before approving a SME or Corporate loan proposal?", tip: "CIB রিপোর্ট, ব্যবসা পরিদর্শন, ক্যাশ ফ্লো অ্যানালাইসিস ও কোল্যাটারাল ভ্যালুয়েশন যাচাইয়ের কথা বলুন।" },
+        { q: "How do you handle an angry customer at the branch counter?", tip: "ধৈর্য ধরে কথা শোনা, দুঃখ প্রকাশ করা, নিয়মের মধ্যে দ্রুত সমাধান দেওয়া এবং প্রয়োজনে ম্যানেজারকে জানানো।" },
+        { q: "Share your experience in recovering classified or overdue loans.", tip: "নিয়মিত ফলো-আপ, গ্রাহকের ব্যবসার বাস্তব অবস্থা বোঝা ও রিশিডিউলিং বা লিগ্যাল নোটিশের অভিজ্ঞতা দিন।" },
+        { q: "How do you ensure 100% AML (Anti-Money Laundering) compliance in daily operations?", tip: "CTR ও STR রিপোর্টিং, সন্দেহজনক লেনদেন পর্যবেক্ষণ এবং বাংলাদেশ ব্যাংকের সার্কুলার মেনে চলার কথা বলুন।" },
+        { q: "What cross-selling strategies worked best for you in your previous bank?", tip: "স্যালারি অ্যাকাউন্ট হোল্ডারদের ক্রেডিট কার্ড, DPS বা রিটেইল লোন অফার করার সফল উদাহরণ দিন।" },
+        { q: "Why are you looking to switch from your current bank?", tip: "বর্তমান ব্যাংকের নিন্দা না করে বড় পরিসরে কাজ করা, ক্যারিয়ার গ্রোথ ও নতুন চ্যালেঞ্জ নেওয়ার কথা বলুন।" },
+        { q: "How do you balance operational accuracy with fast customer service?", tip: "চেকলিস্ট অনুসরণ, ডাবল ভেরিফিকেশন এবং ডিজিটাল টুলস ব্যবহারের মাধ্যমে ভুল এড়ানোর কৌশল বলুন।" },
+        { q: "What is your understanding of Basel III guidelines in Bangladesh?", tip: "ব্যাংকের মূলধন পর্যাপ্ততা (CRAR), লিভারেজ রেশিও ও লিকুইডিটি রিস্ক ম্যানেজমেন্টের ধারণা সংক্ষেপে বলুন।" },
+        { q: "Describe a time you prevented a potential operational error or fraud.", tip: "সিগনেচার বা ডকুমেন্ট যাচাইয়ের সময় সতর্কতার কারণে কোনো ভুল বা ঝুঁকি এড়ানোর বাস্তব ঘটনা বলুন।" },
+        { q: "How do you mentor junior officers in branch banking operations?", tip: "কাজের পাশাপাশি সার্কুলার বোঝানো, ভুল ধরিয়ে দেওয়া এবং টিমওয়ার্ক গড়ে তোলার অভিজ্ঞতা বলুন।" }
+      ]
+    },
+    Govt: {
+      Fresher: [
+        { q: "নিজের সম্পর্কে সংক্ষেপে বলুন (Introduce yourself).", tip: "নিজের নাম, নিজ জেলা, বিশ্ববিদ্যালয়, বিষয় এবং আপনার মূল শক্তির জায়গাগুলো আত্মবিশ্বাসের সাথে বলুন।" },
+        { q: "আপনার নিজ জেলার বিখ্যাত ব্যক্তিত্ব, ইতিহাস ও অর্থনৈতিক গুরুত্ব কী?", tip: "নিজ জেলার মুক্তিযুদ্ধের ইতিহাস, বিখ্যাত মানুষ, প্রধান ফসল বা শিল্প ও পর্যটন স্থান জেনে যান।" },
+        { q: "আপনি যে বিষয়ে পড়াশোনা করেছেন, তা এই সরকারি চাকরিতে কীভাবে কাজে লাগবে?", tip: "আপনার অনার্সের বিষয় কীভাবে প্রশাসনিক সিদ্ধান্ত, বিশ্লেষণ বা জনসেবায় সাহায্য করবে তা যুক্তি দিয়ে বলুন।" },
+        { q: "বাংলাদেশের সংবিধানের মূলনীতিগুলো কী কী?", tip: "জাতীয়তাবাদ, সমাজতন্ত্র, গণতন্ত্র ও ধর্মনিরপেক্ষতা—এবং সংশ্লিষ্ট অনুচ্ছেদগুলো স্পষ্টভাবে মনে রাখুন।" },
+        { q: "মুক্তিযুদ্ধের সেক্টর কমান্ডার ও বীরশ্রেষ্ঠদের সম্পর্কে আপনি কী জানেন?", tip: "১১টি সেক্টর, ৭ জন বীরশ্রেষ্ঠের নাম ও পদবি এবং ঐতিহাসিক ৭ই মার্চের ভাষণের গুরুত্ব ভালোভাবে জানুন।" },
+        { q: "সরকারি চাকরিতে কেন আসতে চান, যেখানে বেসরকারি খাতে বেতন বেশি হতে পারে?", tip: "জনসেবার সুযোগ, সামাজিক মর্যাদা, চাকরির নিরাপত্তা এবং দেশের উন্নয়নে সরাসরি ভূমিকা রাখার আগ্রহের কথা বলুন।" },
+        { q: "বর্তমান বাংলাদেশের বড় মেগা প্রকল্পগুলোর অর্থনৈতিক প্রভাব কী?", tip: "পদ্মা সেতু, মেট্রোরেল, রূপপুর পারমাণবিক বিদ্যুৎ কেন্দ্র ও মাতারবাড়ী বন্দরের জিডিপি ও যোগাযোগ প্রভাব বলুন।" },
+        { q: "সুশাসন (Good Governance) প্রতিষ্ঠায় একজন সরকারি কর্মকর্তার ভূমিকা কী?", tip: "স্বচ্ছতা, জবাবদিহিতা, আইনের শাসন ও দুর্নীতিমুক্ত দ্রুত নাগরিক সেবা নিশ্চিত করার কথা বলুন।" },
+        { q: "জলবায়ু পরিবর্তন মোকাবিলায় বাংলাদেশ কী কী পদক্ষেপ নিচ্ছে?", tip: "মুজিব ক্লাইমেট প্রসপারিটি প্ল্যান, ডেল্টা প্ল্যান ২১০০ এবং নিজস্ব অর্থায়নে ক্লাইমেট ফান্ডের কথা উল্লেখ করুন।" },
+        { q: "যদি আপনার ঊর্ধ্বতন কর্মকর্তা কোনো অনৈতিক কাজ করতে বলেন, আপনি কী করবেন?", tip: "বিনয়ের সাথে বিধিবিধান ও আইনের সীমাবদ্ধতা তুলে ধরব এবং লিখিত নির্দেশনার কথা বলব—এভাবে কৌশলী উত্তর দিন।" },
+        { q: "আজকের পত্রিকার প্রধান তিনটি সংবাদ কী কী?", tip: "ভাইভার দিন সকালের জাতীয় দৈনিকের প্রধান শিরোনাম, অর্থনীতি ও আন্তর্জাতিক খবর পড়ে যাবেন।" }
+      ],
+      Experienced: [
+        { q: "বর্তমান চাকরি ছেড়ে এই সরকারি পদে কেন যোগ দিতে চাচ্ছেন?", tip: "আগের অভিজ্ঞতা কাজে লাগিয়ে আরও বড় পরিসরে নীতি নির্ধারণ বা জনসেবায় অবদান রাখার ইচ্ছার কথা বলুন।" },
+        { q: "আপনার পূর্বের কর্মক্ষেত্রে কোনো জটিল প্রশাসনিক সমস্যা কীভাবে সমাধান করেছেন?", tip: "সরকারি বিধিমালা মেনে, স্টেকহোল্ডারদের সাথে আলোচনা করে শান্তিপূর্ণ সমাধানের একটি উদাহরণ দিন।" },
+        { q: "সরকারি ক্রয় নীতিমালা (PPR) সম্পর্কে আপনার ধারণা কী?", tip: "Public Procurement Rules (PPR)-এর স্বচ্ছতা, ই-জিপি (e-GP) টেন্ডার প্রক্রিয়া ও ক্রয় পদ্ধতির ধারণা দিন।" },
+        { q: "মাঠ পর্যায়ে জনসেবা দিতে গিয়ে রাজনৈতিক বা স্থানীয় চাপ কীভাবে সামলাবেন?", tip: "ধৈর্য, নিরপেক্ষতা, সরকারি বিধিবিধান ও ঊর্ধ্বতন কর্তৃপক্ষের সাথে সমন্বয়ের মাধ্যমে পরিস্থিতি সামলানোর কথা বলুন।" },
+        { q: "ডিজিটাল সেবা ও ই-নথি (D-Nothi) ব্যবস্থাপনার সুবিধাগুলো কী কী?", tip: "ফাইল নিষ্পত্তিতে গতি, স্বচ্ছতা, কাগজের সাশ্রয় এবং নাগরিক ভোগান্তি কমার বিষয়টি তুলে ধরুন।" },
+        { q: "আপনার পূর্ববর্তী অভিজ্ঞতা এই মন্ত্রণালয় বা অধিদপ্তরের কাজে কীভাবে গতি আনবে?", tip: "আগের কাজের প্রজেক্ট ম্যানেজমেন্ট, টিম লিডিং বা টেকনিক্যাল দক্ষতা কীভাবে এখানে কাজে লাগবে তা বলুন।" },
+        { q: "বাজেট বাস্তবায়ন ও অডিট আপত্তি নিষ্পত্তিতে একজন কর্মকর্তার করণীয় কী?", tip: "আর্থিক বিধি মেনে ব্যয় করা, সঠিক ভাউচার সংরক্ষণ ও নির্ধারিত সময়ে অডিট জবাব দেওয়ার কথা বলুন।" },
+        { q: "অফিসের অধস্তন কর্মচারীদের মধ্যে কাজের গতি ও শৃঙ্খলা কীভাবে বজায় রাখেন?", tip: "নিয়মিত তদারকি, কাজের সুষম বণ্টন, ভালো কাজের প্রশংসা ও প্রয়োজনে প্রশাসনিক ব্যবস্থা নেওয়ার কথা বলুন।" },
+        { q: "জাতীয় শুদ্ধাচার কৌশল (NIS) বাস্তবায়নে আপনার ভূমিকা কী হবে?", tip: "সময়ানুবর্তিতা, নাগরিক চার্টার মেনে চলা ও দুর্নীতির বিরুদ্ধে জিরো টলারেন্স নীতির কথা বলুন।" },
+        { q: "দুর্যোগকালীন সময়ে জরুরি ত্রাণ ও পুনর্বাসন কার্যক্রম কীভাবে সমন্বয় করবেন?", tip: "স্থানীয় প্রশাসন, জনপ্রতিনিধি ও স্বেচ্ছাসেবকদের নিয়ে দ্রুত তালিকা তৈরি ও স্বচ্ছ বিতরণের পরিকল্পনার কথা বলুন।" }
+      ]
+    },
+    NGO: {
+      Fresher: [
+        { q: "Why do you want to work in the development / NGO sector?", tip: "সমাজের সুবিধাবঞ্চিত মানুষের জীবনমান উন্নয়নে সরাসরি কাজ করার মানসিক তৃপ্তি ও আগ্রহের কথা বলুন।" },
+        { q: "What do you know about our organization and our ongoing projects?", tip: "ভাইভার আগে ওই NGO-এর ওয়েবসাইট থেকে তাদের ভিশন, প্রধান প্রজেক্ট ও কর্মএলাকা জেনে নিন।" },
+        { q: "Are you comfortable working in rural areas, haor, char, or Rohingya camps?", tip: "মাঠ পর্যায়ে প্রতিকূল পরিবেশে কাজ করার মানসিক ও শারীরিক প্রস্তুতি আছে তা দৃঢ়ভাবে জানান।" },
+        { q: "What do you understand by Sustainable Development Goals (SDGs)?", tip: "জাতিসংঘের ১৭টি টেকসই উন্নয়ন লক্ষ্যমাত্রা (দারিদ্র্য বিমোচন, শিক্ষা, লিঙ্গ সমতা, জলবায়ু) সম্পর্কে ধারণা দিন।" },
+        { q: "What is the difference between Charity and Sustainable Development?", tip: "দান সাময়িক সাহায্য দেয়, আর টেকসই উন্নয়ন মানুষকে প্রশিক্ষণ ও সক্ষমতা দিয়ে স্বাবলম্বী করে তোলে।" },
+        { q: "How will you communicate with rural beneficiaries who have low literacy?", tip: "সহজ আঞ্চলিক ভাষা ব্যবহার, সম্মান দিয়ে কথা বলা এবং ছবি বা বাস্তব উদাহরণের মাধ্যমে বোঝানোর কথা বলুন।" },
+        { q: "What is Gender Mainstreaming and Women Empowerment?", tip: "যেকোনো প্রকল্প পরিকল্পনা ও বাস্তবায়নে নারী-পুরুষের সমান সুযোগ ও সিদ্ধান্ত গ্রহণের অধিকার নিশ্চিত করা।" },
+        { q: "How good are you with MS Excel, KoboToolbox, and report writing?", tip: "ডাটা এন্ট্রি, সার্ভে ফর্ম (Kobo/ODK) এবং ইংরেজিতে পরিচ্ছন্ন রিপোর্ট লেখার দক্ষতার কথা উল্লেখ করুন।" },
+        { q: "What do you know about Safeguarding and PSEA policies in NGOs?", tip: "শিশু ও সুবিধাভোগীদের যেকোনো ধরনের শোষণ ও নির্যাতন (Sexual Exploitation & Abuse) থেকে সুরক্ষার নীতিমালা।" },
+        { q: "How do you handle tight deadlines during donor reporting or field surveys?", tip: "কাজের অগ্রাধিকার ঠিক করা, চেকলিস্ট তৈরি এবং টিমের সাথে সমন্বয় করে সময়মতো কাজ শেষ করার কথা বলুন।" }
+      ],
+      Experienced: [
+        { q: "Describe your experience in project cycle management (PCM).", tip: "Needs Assessment থেকে শুরু করে Planning, Implementation, Monitoring ও Evaluation-এর অভিজ্ঞতা বলুন।" },
+        { q: "How do you ensure donor compliance and transparency in field-level activities?", tip: "ডোনার গাইডলাইন অনুসরণ, সঠিক ডকুমেন্টেশন, অডিট ট্রেইল রাখা ও কমিউনিটি ফিডব্যাক নেওয়ার কথা বলুন।" },
+        { q: "Share an experience where community resistance slowed down a project. How did you solve it?", tip: "স্থানীয় গণ্যমান্য ব্যক্তি, ইমাম বা জনপ্রতিনিধিদের সাথে মতবিনিময় করে ভুল ধারণা দূর করার উদাহরণ দিন।" },
+        { q: "What is the difference between Output, Outcome, and Impact in an M&E framework?", tip: "Output হলো সরাসরি কার্যক্রম (যেমন প্রশিক্ষণ), Outcome হলো আচরণগত পরিবর্তন, আর Impact হলো দীর্ঘমেয়াদী প্রভাব।" },
+        { q: "How do you coordinate with government officials (UNO, Upazila Officers) at the field level?", tip: "নিয়মিত সৌজন্য সাক্ষাৎ, মাসিক সমন্বয় সভায় অংশগ্রহণ এবং সরকারি নীতির সাথে সামঞ্জস্য রেখে কাজ করার কথা বলুন।" },
+        { q: "Have you ever contributed to proposal writing or budget forecasting?", tip: "LogFrame তৈরি, মাঠ পর্যায়ের বাস্তব খরচ হিসাব করে বাজেট তৈরি বা কনসেপ্ট নোট লেখার অভিজ্ঞতা বলুন।" },
+        { q: "How do you handle a safeguarding or grievance complaint from a beneficiary?", tip: "গোপনীয়তা রক্ষা, নিরপেক্ষভাবে অভিযোগ নথিভুক্ত করা এবং প্রতিষ্ঠানের ফোকাল পার্সনকে দ্রুত জানানোর প্রক্রিয়া বলুন।" },
+        { q: "Describe a successful behavior change communication (BCC) activity you led.", tip: "স্বাস্থ্য, স্যানিটেশন বা বাল্যবিবাহ প্রতিরোধে উঠান বৈঠক বা নাটিকার মাধ্যমে সফল পরিবর্তনের গল্প বলুন।" },
+        { q: "How do you manage burnout while working in high-pressure humanitarian responses?", tip: "কাজের সঠিক বণ্টন, টিমের মধ্যে পারস্পরিক সহযোগিতা এবং মানসিক সুস্থতার ভারসাম্য রাখার কৌশল বলুন।" },
+        { q: "What tools have you used for quantitative and qualitative data collection?", tip: "KoboToolbox, ODK, SPSS, Focus Group Discussion (FGD) ও Key Informant Interview (KII)-এর অভিজ্ঞতা দিন।" }
+      ]
+    },
+    Teacher: {
+      Fresher: [
+        { q: "Why did you choose teaching as your profession?", tip: "শিক্ষকতা একটি মহান পেশা; নতুন প্রজন্মকে গড়ে তোলা ও জ্ঞান বিতরণের আনন্দের কথা আন্তরিকভাবে বলুন।" },
+        { q: "What are the qualities of an ideal teacher?", tip: "ধৈর্য, বিষয়ের ওপর গভীর জ্ঞান, সহজভাবে বোঝানোর ক্ষমতা, নিরপেক্ষতা এবং শিক্ষার্থীদের প্রতি ভালোবাসা।" },
+        { q: "How will you handle a noisy or inattentive classroom?", tip: "রাগ বা শাস্তি না দিয়ে আকর্ষণীয় গল্প, প্রশ্নোত্তর ও গ্রুপ অ্যাক্টিভিটির মাধ্যমে শিক্ষার্থীদের মনোযোগ ফেরানোর কথা বলুন।" },
+        { q: "How do you deal with slow learners in a class of 50 students?", tip: "তাদের আলাদাভাবে চিহ্নিত করে সহজ উদাহরণ দেওয়া, ক্লাসের পর অতিরিক্ত সময় দেওয়া ও উৎসাহ দেওয়ার কথা বলুন।" },
+        { q: "What is a Lesson Plan and why is it important?", tip: "ক্লাসে কী পড়ানো হবে, কতটুকু সময় লাগবে এবং কীভাবে মূল্যায়ন করা হবে তার আগাম রূপরেখাই লেসন প্ল্যান।" },
+        { q: "How can technology be used effectively in Bangladeshi classrooms?", tip: "মাল্টিমিডিয়া প্রজেক্টর, শিক্ষামূলক ভিডিও, স্লাইড এবং অনলাইন কুইজ ব্যবহার করে পড়া সহজ করার কথা বলুন।" },
+        { q: "Please give a 3-minute demo class on any topic of your choice.", tip: "বোর্ড ব্যবহার, হাসিমুখে আই-কন্টাক্ট রাখা, সংজ্ঞা ও বাস্তব উদাহরণ দিয়ে ছোট একটি টপিক বুঝিয়ে দেখান।" },
+        { q: "How would you handle a parent who complains about their child's low marks?", tip: "শান্তভাবে অভিভাবকের কথা শুনে খাতার মূল্যায়ন দেখানো এবং বাচ্চার উন্নতির জন্য যৌথ পরিকল্পনার কথা বলুন।" },
+        { q: "What is the difference between Formative and Summative assessment?", tip: "Formative হলো ক্লাস চলাকালীন ধারাবাহিক মূল্যায়ন (কুইজ, অ্যাসাইনমেন্ট), আর Summative হলো সামষ্টিক বা চূড়ান্ত পরীক্ষা।" },
+        { q: "How do you keep yourself updated with modern teaching methods?", tip: "শিক্ষামূলক বই পড়া, অনলাইন কোর্স, সহকর্মীদের সাথে আলোচনা এবং নতুন কারিকুলাম অনুসরণ করার কথা বলুন।" }
+      ],
+      Experienced: [
+        { q: "What teaching methodologies have given you the best student results so far?", tip: "Interactive learning, peer teaching, এবং বাস্তব জীবনের উদাহরণের মাধ্যমে পড়ানোর সফল অভিজ্ঞতা বলুন।" },
+        { q: "How do you adapt your teaching style for mixed-ability students?", tip: "Differentiated instruction—মেধাবীদের জন্য চ্যালেঞ্জিং কাজ আর দুর্বলদের জন্য বেসিক ক্লিয়ার করার কৌশল বলুন।" },
+        { q: "Describe a challenging student behavioral issue you successfully resolved.", tip: "শাস্তির বদলে কাউন্সিলিং, শিক্ষার্থীর সমস্যার মূল কারণ খুঁজে বের করা ও অভিভাবকের সহায়তা নেওয়ার ঘটনা বলুন।" },
+        { q: "How do you design effective question papers that test understanding rather than memorization?", tip: "Bloom's Taxonomy অনুসরণ করে জ্ঞানমূলক, অনুধাবন, প্রয়োগ ও উচ্চতর দক্ষতার প্রশ্ন তৈরির অভিজ্ঞতা বলুন।" },
+        { q: "Share your experience in co-curricular activities or academic event organization.", tip: "বিতর্ক প্রতিযোগিতা, বিজ্ঞান মেলা, সাংস্কৃতিক অনুষ্ঠান বা স্টাডি ট্যুর আয়োজনের ভূমিকা তুলে ধরুন।" },
+        { q: "How do you collaborate with fellow teachers to improve department performance?", tip: "যৌথভাবে লেসন প্ল্যান তৈরি, ক্লাস অবজারভেশন ফিডব্যাক এবং দুর্বল শিক্ষার্থীদের জন্য স্পেশাল ক্লাসের কথা বলুন।" },
+        { q: "What steps do you take when a majority of students perform poorly in a test?", tip: "নিজের পড়ানোর পদ্ধতি পর্যালোচনা করা, কঠিন টপিকগুলো ভিন্নভাবে আবার বোঝানো এবং ফিডব্যাক নেওয়ার কথা বলুন।" },
+        { q: "How do you integrate moral values and ethics into your regular subject teaching?", tip: "পাঠ্যবিষয়ের পাশাপাশি সততা, সময়ানুবর্তিতা ও পারস্পরিক শ্রদ্ধাবোধের ছোট ছোট উদাহরণ দেওয়ার কথা বলুন।" },
+        { q: "What digital tools or LMS platforms have you used for teaching and grading?", tip: "Google Classroom, Zoom, PowerPoint, MS Excel গ্রেডশিট ও অনলাইন অ্যাসেসমেন্ট টুলসের অভিজ্ঞতা দিন।" },
+        { q: "Why do you want to join our institution leaving your current school/college?", tip: "প্রতিষ্ঠানের সুনাম, উন্নত একাডেমিক পরিবেশ এবং শিক্ষক হিসেবে আরও বড় পরিসরে অবদান রাখার ইচ্ছার কথা বলুন।" }
+      ]
+    },
+    Garments: {
+      Fresher: [
+        { q: "Why do you want to build your career in the RMG (Garments) sector?", tip: "বাংলাদেশের প্রধান রপ্তানি খাত হিসেবে এখানে দ্রুত শেখা, নেতৃত্ব দেওয়া ও ক্যারিয়ার গ্রোথের বিশাল সুযোগের কথা বলুন।" },
+        { q: "What is the basic flow chart of garments manufacturing?", tip: "Order Receive -> Fabric/Accessories Sourcing -> Cutting -> Sewing -> Finishing -> Inspection -> Shipment." },
+        { q: "What is the difference between Knit and Woven garments?", tip: "Knit কাপড় সুতার লুপ দিয়ে তৈরি (যেমন টি-শার্ট, স্ট্রেচেবল), আর Woven টানা ও পোড়েন সুতায় বোনা (যেমন শার্ট, ডেনিম)।" },
+        { q: "What do you know about FOB, CM, and L/C in garments business?", tip: "FOB (Free on Board) হলো জাহাজে তোলা পর্যন্ত মোট দাম, CM হলো Cost of Making, আর L/C হলো পেমেন্ট গ্যারান্টি।" },
+        { q: "What is SMV (Standard Minute Value) and Efficiency in production?", tip: "একটি গার্মেন্টস বানাতে আদর্শ যে সময় লাগে তা SMV, আর টার্গেট অনুযায়ী প্রকৃত উৎপাদনের হার হলো Efficiency." },
+        { q: "Are you ready to work long hours during shipment deadlines?", tip: "শিপমেন্টের চাপে ফ্লোর বা অফিসের প্রয়োজনে বাড়তি সময় ও দায়িত্ব নিয়ে কাজ করার মানসিক প্রস্তুতি জানান।" },
+        { q: "What is Tech Pack and BOM (Bill of Materials)?", tip: "Tech Pack হলো বায়ারের দেওয়া পোশাকের সম্পূর্ণ ডিজাইন ও মাপের নির্দেশিকা, আর BOM হলো প্রয়োজনীয় কাঁচামালের তালিকা।" },
+        { q: "What are the major quality defects in sewing or finishing?", tip: "Skip stitch, broken stitch, open seam, oil stain, measurement variation এবং shade variation-এর নাম বলুন।" },
+        { q: "What do you know about Factory Compliance and Buyer Audit (BSCI, ACCORD/RSC)?", tip: "শ্রমিকদের নিরাপত্তা, অগ্নিনির্বাপণ ব্যবস্থা, ন্যায্য মজুরি ও নিরাপদ কর্মপরিবেশ নিশ্চিত করার আন্তর্জাতিক মানদণ্ড।" },
+        { q: "How are your communication and MS Excel skills?", tip: "বায়ারের সাথে ইংরেজিতে ইমেইল যোগাযোগ এবং এক্সেলে রিপোর্ট, কস্টিং বা ডাটা বিশ্লেষণের দক্ষতার কথা বলুন।" }
+      ],
+      Experienced: [
+        { q: "How do you handle a critical shipment delay caused by fabric or accessories late arrival?", tip: "বায়ারকে আগেভাগে আপডেট দেওয়া, প্যারালাল প্রসেসিং, অতিরিক্ত লাইন অ্যালোকেশন বা এয়ার শিপমেন্ট নেগোসিয়েশনের কথা বলুন।" },
+        { q: "Walk us through your garment costing and price negotiation process with buyers.", tip: "Fabric consumption, trims, CM, commercial cost হিসাব করে বায়ারের টার্গেট প্রাইসের সাথে উইন-উইন নেগোসিয়েশনের কথা বলুন।" },
+        { q: "How do you reduce DHU (Defects Per Hundred Units) on the sewing floor?", tip: "Traffic light system, inline quality check, অপারেটর প্রশিক্ষণ এবং রুট কজ অ্যানালাইসিস করার অভিজ্ঞতা বলুন।" },
+        { q: "Share your experience in line balancing and improving production efficiency.", tip: "বটলনেক (Bottleneck) প্রসেস চিহ্নিত করা, দক্ষ অপারেটর বসানো এবং টাইম স্টাডি করে আউটপুট বাড়ানোর উদাহরণ দিন।" },
+        { q: "What is TNA (Time and Action) calendar and how do you strictly maintain it?", tip: "অর্ডার থেকে শিপমেন্ট পর্যন্ত প্রতিটি কাজের ডেডলাইন ট্র্যাক করা এবং প্রতিদিন ফলো-আপ করার অভ্যাস তুলে ধরুন।" },
+        { q: "How do you deal with a buyer claim or failed final inspection?", tip: "শান্তভাবে ইনস্পেকশন রিপোর্ট বিশ্লেষণ, দ্রুত রি-ওয়ার্ক টিম গঠন এবং বায়ারের QA টিমের সাথে স্বচ্ছ যোগাযোগের কথা বলুন।" },
+        { q: "What experience do you have with ERP software in RMG?", tip: "অর্ডার ট্র্যাকিং, ইনভেন্টরি, প্রোডাকশন বা মার্চেন্ডাইজিং মডিউলে ERP ব্যবহারের বাস্তব অভিজ্ঞতা বলুন।" },
+        { q: "How do you manage worker dissatisfaction or floor-level conflicts smoothly?", tip: "শ্রমিকদের কথা মনোযোগ দিয়ে শোনা, শ্রম আইন মেনে চলা এবং HR ও সুপারভাইজারদের নিয়ে দ্রুত সমাধান করার কথা বলুন।" },
+        { q: "What steps do you take to minimize fabric wastage during cutting?", tip: "সঠিক মার্কার প্ল্যানিং, CAD ব্যবহার, রোল-টু-রোল শেড সেগ্রিগেশন এবং রিল্যাক্সেশন টাইম মানার কথা বলুন।" },
+        { q: "How do you coordinate between Merchandising, IE, Production, and Commercial teams?", tip: "প্রি-প্রোডাকশন (PP) মিটিং, ডেইলি স্ট্যাটাস শেয়ারিং এবং পরিষ্কার লিখিত কমিউনিকেশনের মাধ্যমে সমন্বয়ের কথা বলুন।" }
+      ]
+    },
+    Sales: {
+      Fresher: [
+        { q: "Sell me this pen / smartphone right now.", tip: "আগে ক্রেতার প্রয়োজন জানুন (প্রশ্ন করে), তারপর পণ্যটির ২-৩টি মূল সুবিধা তার সমস্যার সমাধান হিসেবে তুলে ধরুন।" },
+        { q: "Why do you want to join Sales & Marketing instead of a desk job?", tip: "মানুষের সাথে মিশতে ভালো লাগে, চ্যালেঞ্জ নিতে পছন্দ করি এবং পারফরম্যান্স অনুযায়ী দ্রুত পদোন্নতির সুযোগ আছে।" },
+        { q: "How will you handle rejection when a customer says 'No'?", tip: "'না' মানেই শেষ নয়—কেন না বলল তা বোঝা, হতাশ না হয়ে পরবর্তী কাস্টমারের কাছে নতুন উদ্যমে যাওয়ার মানসিকতা বলুন।" },
+        { q: "What is the difference between Sales and Marketing?", tip: "মার্কেটিং পণ্যের চাহিদা তৈরি করে ও ব্র্যান্ডিং করে, আর সেলস সরাসরি গ্রাহকের কাছে পণ্য বিক্রি করে রেভিনিউ আনে।" },
+        { q: "Are you comfortable with field visits and monthly sales targets?", tip: "মাঠ পর্যায়ে ঘুরে বাজার বোঝা এবং টার্গেট পূরণকে চাপ না ভেবে অনুপ্রেরণা হিসেবে নেওয়ার কথা বলুন।" },
+        { q: "How would you find new customers in a completely new area?", tip: "মার্কেট ম্যাপিং, দোকানদার/ক্লায়েন্টদের সাথে কথা বলা, রেফারেল নেওয়া এবং প্রতিযোগীদের অবস্থান পর্যবেক্ষণ করা।" },
+        { q: "What do you know about our products and our main competitors?", tip: "ইন্টারভিউয়ের আগে কোম্পানির ২-৩টি প্রধান পণ্য, দাম এবং বাজারের প্রধান প্রতিদ্বন্দ্বী ব্র্যান্ড সম্পর্কে জেনে যান।" },
+        { q: "What makes a good salesperson in Bangladesh's market?", tip: "সততা, ভালো শ্রোতা হওয়া, সম্পর্ক ধরে রাখা, পণ্যের সঠিক জ্ঞান এবং নিয়মিত ফলো-আপ করার অভ্যাস।" },
+        { q: "How do you prioritize your daily tasks when you have 20 clients to visit?", tip: "রুট প্ল্যান তৈরি করা, হাই-প্রায়োরিটি ক্লায়েন্ট আগে দেখা এবং সময়ের সঠিক ব্যবহার করার কথা বলুন।" },
+        { q: "What is your biggest achievement in university or personal life so far?", tip: "কোনো ইভেন্ট স্পনসর আনা, টিম লিড করা বা কোনো লক্ষ্য অর্জনের বাস্তব উদাহরণ আত্মবিশ্বাসের সাথে বলুন।" }
+      ],
+      Experienced: [
+        { q: "Tell us about your highest sales target achievement and how you did it.", tip: "নির্দিষ্ট সংখ্যা/শতাংশ উল্লেখ করে কী কৌশল (নতুন ক্লায়েন্ট, আপসেলিং, রুট প্ল্যান) নিয়েছিলেন তা বলুন।" },
+        { q: "How do you recover a lost corporate client or dissatisfied dealer?", tip: "সরাসরি দেখা করে আগের সমস্যার জন্য দুঃখ প্রকাশ, সমাধানের নিশ্চয়তা এবং নতুন অফারের মাধ্যমে আস্থা ফেরানোর কথা বলুন।" },
+        { q: "What is your strategy for territory expansion and distributor management?", tip: "ডিস্ট্রিবিউটরের ROI নিশ্চিত করা, স্টক রোটেশন ঠিক রাখা এবং দুর্বল পয়েন্টগুলোতে নতুন রিটেইলার যুক্ত করা।" },
+        { q: "How do you handle credit sales and overdue payment collection without ruining relationships?", tip: "শুরুতেই ক্লিয়ার ক্রেডিট টার্মস ঠিক রাখা, নিয়মিত রিমাইন্ডার দেওয়া এবং ভদ্র কিন্তু দৃঢ় ফলো-আপের কথা বলুন।" },
+        { q: "Describe a tough price negotiation where you closed the deal without heavy discounting.", tip: "দাম কমানোর বদলে পণ্যের কোয়ালিটি, আফটার-সেলস সার্ভিস ও ভ্যালু অ্যাডিশন বুঝিয়ে ডিল ক্লোজ করার গল্প বলুন।" },
+        { q: "How do you use CRM tools or sales data to forecast monthly revenue?", tip: "সেলস পাইপলাইন ট্র্যাকিং, কনভার্সন রেট বিশ্লেষণ এবং সিজনাল ট্রেন্ড দেখে সঠিক পূর্বাভাস দেওয়ার অভিজ্ঞতা বলুন।" },
+        { q: "How do you motivate your sales team when they are falling behind monthly targets?", tip: "জয়েন্ট ফিল্ড ভিজিট করা, ছোট ছোট উইকলি টার্গেট দেওয়া এবং ব্যক্তিগত বাধাগুলো শুনে সমাধান করার কথা বলুন।" },
+        { q: "What competitor strategy is currently challenging in our industry, and how would you counter it?", tip: "বাজারের বাস্তব প্রতিযোগিতার একটি উদাহরণ দিয়ে সার্ভিস, ভিজিবিলিটি ও রিলেশনশিপ দিয়ে মোকাবিলার প্ল্যান বলুন।" },
+        { q: "How do you balance hunting (new business) vs. farming (existing accounts)?", tip: "সপ্তাহের নির্দিষ্ট দিন নতুন লিড জেনারেশনের জন্য এবং বাকি সময় বর্তমান ক্লায়েন্টদের রিটেনশনের জন্য ভাগ করার কথা বলুন।" },
+        { q: "Why are you leaving your current sales role?", tip: "বড় ব্র্যান্ড বা বড় টেরিটরিতে কাজ করা, নতুন চ্যালেঞ্জ গ্রহণ এবং ক্যারিয়ারের পরবর্তী ধাপে যাওয়ার কথা বলুন।" }
+      ]
+    },
+    IT: {
+      Fresher: [
+        { q: "Tell us about your final year thesis/project and your exact role in it.", tip: "প্রজেক্টের সমস্যা, ব্যবহৃত টেকনোলজি স্ট্যাক এবং আপনি নিজে কোন ফিচার বা কোড লিখেছেন তা পরিষ্কারভাবে বলুন।" },
+        { q: "What is the difference between SQL and NoSQL databases? When to use which?", tip: "SQL রিলেশনাল ও ফিক্সড স্কিমা (ব্যাংকিং/ERP), আর NoSQL ফ্লেক্সিবল ও বড় আনস্ট্রাকচারড ডাটার (রিয়েল-টাইম অ্যাপ) জন্য ভালো।" },
+        { q: "Explain the four pillars of Object-Oriented Programming (OOP) with real examples.", tip: "Encapsulation, Abstraction, Inheritance এবং Polymorphism—প্রতিটির একটি করে সহজ কোড বা বাস্তব উদাহরণ দিন।" },
+        { q: "What happens behind the scenes when you type a URL in the browser?", tip: "DNS lookup -> TCP/TLS handshake -> HTTP request -> Server processing -> Response & Browser rendering." },
+        { q: "What is REST API and what are the common HTTP methods?", tip: "GET (ডাটা আনা), POST (তৈরি করা), PUT/PATCH (আপডেট করা) এবং DELETE (মুছে ফেলা)—সংক্ষেপে বলুন।" },
+        { q: "How do you use Git in a team project? Explain branching and pull requests.", tip: "Feature branch তৈরি, commit, pull request (PR) দিয়ে কোড রিভিউ এবং merge conflict সমাধানের কথা বলুন।" },
+        { q: "What is the difference between Authentication and Authorization?", tip: "Authentication হলো 'আপনি কে' তা যাচাই (Login), আর Authorization হলো 'আপনার কী করার অনুমতি আছে' (Role/Permission)।" },
+        { q: "How do you debug an error when your code is not working as expected?", tip: "Error log পড়া, সমস্যাটি ছোট অংশে ভাগ করা, browser dev tools/debugger ব্যবহার এবং ডকুমেন্টেশন দেখার কথা বলুন।" },
+        { q: "What is your favorite programming language and why?", tip: "যে ভাষাটি সবচেয়ে ভালো পারেন তার নাম বলুন এবং এর লাইব্রেরি, কমিউনিটি বা পারফরম্যান্সের সুবিধা উল্লেখ করুন।" },
+        { q: "How do you keep learning new technologies outside university courses?", tip: "GitHub প্রজেক্ট, অফিসিয়াল ডকুমেন্টেশন, প্রবলেম সলভিং এবং টেক ব্লগ বা কমিউনিটির সাথে যুক্ত থাকার কথা বলুন।" }
+      ],
+      Experienced: [
+        { q: "Describe the most complex system or feature you architected and deployed to production.", tip: "সিস্টেমের আর্কিটেকচার, স্কেলেবিলিটি চ্যালেঞ্জ, আপনার নেওয়া টেকনিক্যাল সিদ্ধান্ত এবং ফলাফল তুলে ধরুন।" },
+        { q: "How do you optimize a slow database query or high-latency API endpoint?", tip: "Indexing, query execution plan দেখা, N+1 query সমাধান, caching (Redis) এবং pagination ব্যবহারের কথা বলুন।" },
+        { q: "Share a critical production bug or downtime incident you resolved under pressure.", tip: "কীভাবে রুট কজ খুঁজে বের করলেন, দ্রুত হটফিক্স বা রোলব্যাক করলেন এবং ভবিষ্যতের জন্য কী প্রতিরোধ ব্যবস্থা নিলেন তা বলুন।" },
+        { q: "How do you ensure application security against common vulnerabilities (OWASP Top 10)?", tip: "Input validation, SQL injection প্রতিরোধ, JWT/OAuth2 সিকিউরিটি, HTTPS এবং রেগুলার ডিপেন্ডেন্সি আপডেটের কথা বলুন।" },
+        { q: "What is your experience with CI/CD pipelines, Docker, or Cloud deployment?", tip: "Automated testing, build pipeline (GitHub Actions/GitLab CI), containerization এবং সার্ভার ম্যানেজমেন্টের অভিজ্ঞতা বলুন।" },
+        { q: "How do you handle technical debt when business deadlines are very tight?", tip: "MVP ডেলিভারি নিশ্চিত করে টেকনিক্যাল ডেট ডকুমেন্ট করা এবং পরবর্তী স্প্রিন্টে রিফ্যাক্টরিংয়ের সময় নেওয়ার কথা বলুন।" },
+        { q: "What do you look for when reviewing a junior developer's Pull Request?", tip: "কোডের রিডেবিলিটি, এজ-কেস হ্যান্ডলিং, পারফরম্যান্স, সিকিউরিটি এবং অপ্রয়োজনীয় কমপ্লেক্সিটি এড়ানোর বিষয়টি দেখার কথা বলুন।" },
+        { q: "Monolithic vs. Microservices architecture: how do you decide which one to use?", tip: "ছোট টিম ও দ্রুত ডেভেলপমেন্টের জন্য Monolith, আর বড় স্কেল ও স্বাধীন ডিপ্লয়মেন্টের প্রয়োজনে Microservices ভালো।" },
+        { q: "How do you collaborate with Product Managers and QA engineers in an Agile team?", tip: "Sprint planning-এ সঠিক এস্টিমেশন দেওয়া, রিকোয়ারমেন্ট ক্লিয়ার করা এবং QA-এর সাথে বাগ রিপ্রোডিউস করে সমাধানের কথা বলুন।" },
+        { q: "Tell us about a time you disagreed with a technical decision in your team.", tip: "ইগো না দেখিয়ে ডাটা, বেঞ্চমার্ক ও প্রজেক্টের দীর্ঘমেয়াদী সুবিধার যুক্তি দিয়ে আলোচনা করার উদাহরণ দিন।" }
+      ]
+    },
+    Fresher: {
+      Fresher: [
+        { q: "Tell me about yourself. (নিজের সম্পর্কে বলুন)", tip: "আপনার নাম, শিক্ষাগত যোগ্যতা, মূল দক্ষতা (Skills) এবং কেন এই পদের জন্য আপনি উপযুক্ত তা ১-২ মিনিটে গুছিয়ে বলুন।" },
+        { q: "What are your greatest strengths and weaknesses?", tip: "Strength হিসেবে পরিশ্রমী বা দ্রুত শেখার কথা বলুন; Weakness হিসেবে এমন কিছু বলুন যা আপনি এখন উন্নতি করছেন।" },
+        { q: "Why should we hire you when you have no prior job experience?", tip: "ফ্রেশার হিসেবে আপনার শেখার আগ্রহ প্রবল, নতুন পরিবেশে দ্রুত মানিয়ে নিতে পারেন এবং পরিশ্রম করার পূর্ণ উদ্যম আছে।" },
+        { q: "Where do you see yourself in the next 3 to 5 years?", tip: "এই প্রতিষ্ঠানেই কাজ শিখে নিজেকে একজন দক্ষ ও দায়িত্বশীল পেশাজীবী হিসেবে প্রতিষ্ঠিত করার পরিকল্পনার কথা বলুন।" },
+        { q: "What do you know about our company?", tip: "ইন্টারভিউয়ের আগে কোম্পানির ওয়েবসাইট ও ফেসবুক পেজ দেখে তাদের মূল ব্যবসা, পণ্য ও সেবার ধারণা নিয়ে যান।" },
+        { q: "Are you comfortable working under pressure and meeting tight deadlines?", tip: "হ্যাঁ বলুন—বিশ্ববিদ্যালয়ের অ্যাসাইনমেন্ট বা ইভেন্টের চাপ কীভাবে পরিকল্পনা করে সামলেছেন তার উদাহরণ দিন।" },
+        { q: "Do you prefer working alone or in a team?", tip: "টিমওয়ার্কে কাজ করতে ভালো লাগে, তবে প্রয়োজনে একাই দায়িত্ব নিয়ে কাজ শেষ করার সক্ষমতাও আছে—এভাবে বলুন।" },
+        { q: "How proficient are you in MS Office (Word, Excel, PowerPoint) and Email?", tip: "অফিসিয়াল চিঠি লেখা, এক্সেলে ডাটা সাজানো, প্রেজেন্টেশন তৈরি এবং প্রফেশনাল ইমেইল লেখার দক্ষতার কথা বলুন।" },
+        { q: "What is your expected salary?", tip: "ফ্রেশার হিসেবে শেখা ও ক্যারিয়ার শুরুকে প্রাধান্য দিন; কোম্পানির পলিসি ও বাজার অনুযায়ী সম্মানজনক বেতনের কথা বলুন।" },
+        { q: "Do you have any questions for us?", tip: "'না' না বলে পদটির দায়িত্ব, ট্রেনিং প্রক্রিয়া বা কোম্পানির পরবর্তী লক্ষ্য সম্পর্কে ১টি বুদ্ধিদীপ্ত প্রশ্ন করুন।" }
+      ],
+      Experienced: [
+        { q: "Walk us through your resume and highlight your key career achievements.", tip: "বর্তমান পদ থেকে শুরু করে মূল দায়িত্বগুলো এবং প্রতিটি চাকরিতে আপনার উল্লেখযোগ্য সাফল্য সংক্ষেপে বলুন।" },
+        { q: "Why are you planning to leave your current organization?", tip: "বর্তমান অফিস বা বসের সমালোচনা না করে ক্যারিয়ার গ্রোথ, নতুন চ্যালেঞ্জ ও বড় পরিসরে কাজ করার আগ্রহের কথা বলুন।" },
+        { q: "Describe a difficult workplace conflict and how you resolved it.", tip: "সহকর্মী বা ক্লায়েন্টের সাথে মতবিরোধ কীভাবে পেশাদারিত্ব, ধৈর্য ও আলোচনার মাধ্যমে সমাধান করেছেন তা বলুন।" },
+        { q: "Tell us about a mistake you made at work and what you learned from it.", tip: "ভুল স্বীকার করার সৎসাহস দেখান এবং কীভাবে দ্রুত তা সমাধান করেছেন ও ভবিষ্যতে আর না হওয়ার ব্যবস্থা নিয়েছেন তা বলুন।" },
+        { q: "How do you prioritize tasks when multiple urgent deadlines collide?", tip: "কাজের গুরুত্ব ও জরুরি অবস্থা (Urgent vs Important) বিচার করে ম্যানেজারের সাথে সমন্বয় করে কাজ করার কথা বলুন।" },
+        { q: "Give an example of how you improved a work process or saved time/cost.", tip: "আগের অফিসে কোনো রিপোর্টিং সহজ করা, অটোমেশন বা খরচ কমানোর বাস্তব অভিজ্ঞতা সংখ্যা বা উদাহরণসহ দিন।" },
+        { q: "How do you adapt when company policies or management priorities suddenly change?", tip: "পরিবর্তনকে ইতিবাচকভাবে গ্রহণ করা, দ্রুত নতুন নিয়ম বুঝে নেওয়া এবং টিমকেও মানিয়ে নিতে সাহায্য করার কথা বলুন।" },
+        { q: "What kind of management style brings out your best performance?", tip: "স্পষ্ট লক্ষ্য নির্ধারণ, কাজের স্বাধীনতা এবং নিয়মিত গঠনমূলক ফিডব্যাক পাওয়া পরিবেশে সবচেয়ে ভালো কাজ করেন তা বলুন।" },
+        { q: "What is your current salary and what are your salary expectations?", tip: "বর্তমান বেতন সৎভাবে বলুন এবং বাজার মূল্য ও নতুন পদের দায়িত্ব অনুযায়ী যুক্তিসঙ্গত একটি রেঞ্জ বলুন।" },
+        { q: "How soon can you join if we offer you this position?", tip: "বর্তমান অফিসের নোটিশ পিরিয়ড (সাধারণত ১ মাস) পেশাদারভাবে শেষ করে যোগদানের সঠিক সময় জানান।" }
+      ]
+    }
+  };
+
+  function setExp(exp, btn) {
+    selectedExp = exp;
+    document.querySelectorAll('.exp-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function generateQuestions() {
+    const category = document.getElementById('categorySelect').value;
+    const categoryText = document.getElementById('categorySelect').options[document.getElementById('categorySelect').selectedIndex].text.split('(')[0].trim();
+    const pool = questionBank[category][selectedExp];
+    currentQuestions = shuffleArray(pool).slice(0, 10);
+
+    document.getElementById('resultsTitle').textContent = `${categoryText} — ${selectedExp} (Top 10 Questions)`;
+    document.getElementById('resultsSubtitle').textContent = `প্রতিটি প্রশ্নের নিচে বাংলায় উত্তর দেওয়ার সহজ টিপস দেওয়া আছে।`;
+
+    const listEl = document.getElementById('questionList');
+    listEl.innerHTML = '';
+
+    currentQuestions.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = `
+        <span class="q-num">প্রশ্ন ${index + 1}</span>
+        <div class="q-text">${item.q}</div>
+        <div class="q-tip"><strong>💡 Answer Tip:</strong> ${item.tip}</div>
+      `;
+      listEl.appendChild(card);
+    });
+
+    const resultsSection = document.getElementById('resultsSection');
+    resultsSection.classList.remove('hidden');
+    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function copyAllQuestions() {
+    if (!currentQuestions.length) return;
+    const title = document.getElementById('resultsTitle').textContent;
+    let text = `${title}\n----------------------------------\n\n`;
+    currentQuestions.forEach((item, idx) => {
+      text += `${idx + 1}. ${item.q}\n   Tip: ${item.tip}\n\n`;
+    });
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast()).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    showToast();
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2200);
+  }
+</script>
+
+</body>
+</html>
